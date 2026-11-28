@@ -20,37 +20,205 @@
   <main>
     <!-- INICIO -->
     <section id="home" class="view active">
-      <div class="hero">
-        <h2>Tu celular, tu línea,<br><span class="grad">sin complicaciones</span></h2>
-        <p>Registra tu equipo, compra al contado o en cuotas.</p>
+      <div class="heroX">
+        <div class="heroT">
+          <span class="pill">Catálogo actualizado · Noviembre</span>
+          <h2>Estrena tu celular hoy.<br><span class="grad">Paga como te convenga.</span></h2>
+          <p>Al contado o en cuotas semanales, catorcenales o mensuales. Ves el plan completo antes de decidir.</p>
+          <div class="ctas">
+            <button class="btn rip big" data-go="contado">Ver celulares al contado</button>
+            <button class="btn wa rip big" data-go="cuotas">Ver cuotas</button>
+          </div>
+          <ul class="checks"><li><span id="nModelos">63</span> modelos disponibles</li><li>Atención directa por WhatsApp</li></ul>
+        </div>
+        <div class="heroV">
+          <img class="h1" src="img/honor-600.webp" alt="Honor 600">
+          <img class="h2i" src="img/iphone-15.webp" alt="iPhone 15">
+          <span class="hchip c1">Desde S/ 329 al contado</span>
+          <span class="hchip c2">Garantía incluida</span>
+        </div>
       </div>
 
-      <!-- CARRUSEL -->
-      
+      <div class="trust">
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Garantía real</b>Todos los equipos son nuevos</span></div>
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Liberados</b>Con cualquier operador</span></div>
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>1 tiendas físicas</b>Ven y compara en Huancayo</span></div>
+        <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b1245" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span><b>Envíos nacionales</b>Compra online</span></div>
+      </div>
 
+            <div class="lbBand">
+        <div>
+          <span class="pill">Servicio de registro de IMEI</span>
+          <h3>Registro en lista blanca .</h3>
+          <p>Registramos en lista blanca cualquier celular, aunque no tengas caja ni boleta. Presencial en Huancayo o 100% virtual.</p>
+          <div class="ctas"><button class="btn big rip" data-go="lista">Empezar mi registro</button></div>
+        </div>
+        <div class="lbMini"><span class="pill dark">Promo de portabilidad</span><b>S/ 39.90</b><span>por 6 meses · plan ilimitado</span><small>Desde Movistar, Claro o Bitel postpago. Luego S/ 79.90</small></div>
+      </div>
+
+      <h3 class="sec-t">¿Qué quieres hacer?</h3>
       <div class="cards">
         <button class="card tilt rip" data-go="lista">
-          <span class="ico">✅</span>
-          <b>Registro en lista blanca</b>
-          <small>Registra o desbloquea tu equipo</small>
+          <span class="ico">✅</span><b>Registro en lista blanca</b><small>Registra o desbloquea tu equipo</small>
         </button>
         <button class="card tilt rip" data-go="cuotas">
-          <span class="ico">💳</span>
-          <b>Celulares a cuotas</b>
-          <small>Entel · Payjoy · Efectiva · Alo Crédi</small>
+          <span class="ico">💳</span><b>Celulares a cuotas</b><small>Entel · Payjoy · Efectiva · Alo Crédi</small>
         </button>
         <button class="card tilt rip" data-go="contado">
-          <span class="ico">💵</span>
-          <b>Celulares al contado</b>
-          <small>Liberados para cualquier operador</small>
+          <span class="ico">💵</span><b>Celulares al contado</b><small>Liberados para cualquier operador</small>
         </button>
+      </div>
+
+      <h3 class="sec-t">Elige cómo pagar</h3>
+      <div class="pagos">
+        <button class="pago rip" data-go="contado" style="--k:#0b1245"><b>Al contado</b><span>Pago único</span><em>Liberado para cualquier operador</em></button>
+        <button class="pago rip" data-prov="payjoy" style="--k:#00a88f"><b>Payjoy</b><span>Pagos semanales</span><em>3, 6 o 9 meses</em></button>
+        <button class="pago rip" data-prov="alocredi" style="--k:#f59e0b"><b>Alo Crédi</b><span>Pagos catorcenales (cada 14 días)</span><em>8, 12 o 16 cuotas</em></button>
+        <button class="pago rip" data-prov="efectiva" style="--k:#8b3ff0"><b>Efectiva</b><span>Pagos mensuales</span><em>12 meses</em></button>
+        <button class="pago rip" data-prov="entel" style="--k:#ff7a1a"><b>Entel</b><span>Pagos mensuales</span><em>12 meses</em></button>
+      </div>
+
+      <h3 class="sec-t">Equipos para empezar hoy</h3>
+      <div id="destacados" class="grid"></div>
+
+      <h3 class="sec-t">Comprar en 3 pasos</h3>
+      <div class="pasos">
+        <div><i>1</i><span><b>Elige tu equipo</b>Filtra por marca, memoria y forma de pago.</span></div>
+        <div><i>2</i><span><b>Cotiza por WhatsApp</b>Te confirmamos tu cuota y los requisitos.</span></div>
+        <div><i>3</i><span><b>Recíbelo</b>En una de nuestras 4 tiendas en Huancayo o con envío a todo el Perú.</span></div>
+      </div>
+
+      <h3 class="sec-t">Nuestras tiendas en Huancayo</h3>
+      <div class="tiendas">
+        <div><b>Paseo La Breña 159</b><span>Entre Real y Arequipa</span></div>
+        <
+      </div>
+
+      <h3 class="sec-t">Preguntas frecuentes</h3>
+      <div class="faq">
+        <details><summary>¿Los celulares son liberados?</summary><p>Sí. Los equipos al contado son liberados y funcionan con cualquier operador.</p></details>
+        <details><summary>¿Tienen garantía?</summary><p>Todos los equipos son nuevos y con garantía.</p></details>
+        <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a nivel nacional. Indica tu ciudad, distrito y dirección.</p></details>
+        <details><summary>¿Cómo funciona comprar en cuotas?</summary><p>Eliges Payjoy, Alo Crédi, Efectiva o Entel y te confirmamos tu cuota y plazo por WhatsApp.</p></details>
+      </div>
+
+      <div class="cierre">
+        <div><h3>¿Dudas? Te armamos tu plan por WhatsApp.</h3><p>Dinos qué celular te gusta y cómo prefieres pagar.</p></div>
+        <a class="btn wa big" href="https://wa.me/51902715491" target="_blank" rel="noopener">Escribir al 902 715 491</a>
+      </div>
+
+  <div class="carrusel" id="carrusel">
+        <div class="car-track" id="carTrack"></div>
+        <button class="car-btn prev" id="carPrev" aria-label="Anterior">‹</button>
+        <button class="car-btn next" id="carNext" aria-label="Siguiente">›</button>
+        <div class="car-dots" id="carDots"></div>
       </div>
     </section>
 
     <!-- LISTA BLANCA -->
     <section id="lista" class="view">
-      <h2 class="titulo">Registro en lista blanca</h2>
-      <div id="wizard" class="panel"></div>
+      <div id="listaLanding">
+
+        <div class="lbHero">
+          <div class="lbT">
+            <span class="pill">Registro en lista blanca · Entel</span>
+            <h2>Registramos en lista blanca <span class="grad">cualquier celular.</span></h2>
+            <p class="lbSub">Sin caja. Sin boleta. Sin vueltas.</p>
+            <p class="lbP">¿Tu celular no tiene señal? Lo dejamos listo para usar con Entel. <b>Presencial en Huancayo</b> o <b>100% virtual desde cualquier parte del Perú</b>.</p>
+            <div class="ctas">
+              <button class="btn big rip" data-start>Empezar mi registro</button>
+              <a class="btn wa big rip" href="https://wa.me/51902715491?text=Hola%2C%20quiero%20registrar%20mi%20celular%20en%20lista%20blanca" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
+            <ul class="checks"><li>No importa si no tienes caja ni boleta</li><li>Te guiamos paso a paso</li></ul>
+          </div>
+          <div class="lbV">
+            <div class="antes"><span class="est mal">Sin señal</span><img src="img/samsung-a17.webp" alt="Celular sin señal"></div>
+            <span class="flecha">➜</span>
+            <div class="desp"><span class="est bien">Con señal Entel</span><img src="img/samsung-a17.webp" alt="Celular con señal"></div>
+          </div>
+        </div>
+
+        <div class="lbCaja">
+          <span class="eyebrow">Lo que nadie te dice</span>
+          <h3>Aquí no te pedimos la caja ni la boleta</h3>
+          <p>Se hace el registro en lista blanca a cualquier celular, no importa si perdiste la caja o si nunca tuviste boleta.</p>
+          <div class="lbGrid4">
+            <div><b>Sin caja</b><span>El IMEI lo ves marcando *#06# en el propio celular.</span></div>
+            <div><b>Sin boleta</b><span>No necesitas comprobante de compra para empezar.</span></div>
+            <div><b>Cualquier celular</b><span>Cualquier marca y modelo.</span></div>
+            <div class="nar"><b>Solo 2 datos</b><span>Tu DNI como titular y el IMEI de tu equipo.</span></div>
+          </div>
+          <button class="btn big rip" data-start>Empezar mi registro ahora</button>
+        </div>
+
+        <h3 class="sec-t">¿Te pasa esto?</h3>
+        <div class="lbGrid3">
+          <div><b>Mi celular no tiene señal</b><span>Tu equipo quedó bloqueado por falta de registro en lista blanca. Si falta registrarlo, sí hay forma de hacerlo.</span><button class="lnk" data-start>Registrar mi equipo →</button></div>
+          <div><b>Quiero una línea nueva de Entel</b><span>Elige tu plan y deja tu equipo registrado y listo desde el primer día.</span><button class="lnk" data-start>Ver planes →</button></div>
+          <div><b>Quiero cambiarme a Entel</b><span>Trae tu número de Movistar, Claro o Bitel. Si eres postpago, tienes promo de portabilidad.</span><button class="lnk" data-start>Ver la promo →</button></div>
+          <div><b>No tengo caja ni boleta</b><span>No hay problema: registramos cualquier celular aunque no tengas la caja ni el comprobante.</span><button class="lnk" data-start>Registrar mi equipo →</button></div>
+        </div>
+
+        <div class="lbPromo">
+          <div>
+            <span class="pill dark">Promo de portabilidad</span>
+            <h3>Plan ilimitado a mitad de precio</h3>
+            <p>Pásate a Entel desde Movistar, Claro o Bitel con tu línea <b>postpago</b> y paga menos los primeros 6 meses.</p>
+          </div>
+          <div class="lbPrecio">
+            <s>S/ 79.90 al mes</s><b>S/ 39.90</b><span>por 6 meses</span><small>Luego S/ 79.90 al mes · internet y apps ilimitados</small>
+            <button class="btn big rip" data-start>Quiero esta promo</button>
+          </div>
+        </div>
+
+        <h3 class="sec-t">Cómo funciona, en 4 pasos</h3>
+        <div class="lbGrid4 pasos4">
+          <div><i>1</i><b>Dinos dónde estás</b><span>En Huancayo atendemos de forma presencial. En otro lugar, todo es virtual.</span></div>
+          <div><i>2</i><b>Datos del titular</b><span>Ingresas el DNI del titular y marcas *#06# para ver tu IMEI (puedes registrar 1 o 2).</span></div>
+          <div><i>3</i><b>Elige tu plan</b><span>Línea nueva o portabilidad. Ves los planes y escoges el que te conviene.</span></div>
+          <div><i>4</i><b>Enviamos por WhatsApp</b><span>Revisas el resumen de tu solicitud y lo mandas. Nosotros seguimos desde ahí.</span></div>
+        </div>
+        <div class="centro"><button class="btn big rip" data-start>Empezar mi registro ahora</button><p>Te guiamos en cada paso hasta enviar tu solicitud por WhatsApp.</p></div>
+
+        <h3 class="sec-t">Elige el plan que va con tu equipo</h3>
+        <div id="lbPlanes" class="lbPlanes"></div>
+
+        <h3 class="sec-t">Presencial en Huancayo o 100% virtual</h3>
+        <div class="lbGrid2">
+          <div><span class="pill dark">En Huancayo</span><b>Atención presencial</b><span>Ven a una de nuestras 4 tiendas y hacemos el registro contigo: Av. Ferrocarril 1407, Calle Real 761, Jr. Ancash 650 y Paseo La Breña 159.</span></div>
+          <div><span class="pill dark">Todo el Perú</span><b>Trámite virtual</b><span>Si estás en otro lugar, hacemos todo por internet y WhatsApp. No necesitas viajar.</span></div>
+        </div>
+
+        <div class="lbClaro">
+          <div><span class="eyebrow">Claridad desde el inicio</span><h3>Te decimos la verdad antes de empezar</h3><p>Un servicio serio se nota en lo que explica.</p></div>
+          <ul>
+            <li>No necesitas la caja ni la boleta del celular: registramos cualquier equipo.</li>
+            <li>Para registrar el equipo debes ser cliente Entel (línea nueva o portabilidad).</li>
+            <li>Si solo falta registrar en lista blanca, el desbloqueo demora aproximadamente de 25 a 30 días.</li>
+            <li>Los equipos reportados por robo o con IMEI clonado no se pueden desbloquear.</li>
+            <li>Prohibida la suplantación de identidad: el registro solo lo hace el titular.</li>
+          </ul>
+        </div>
+
+        <h3 class="sec-t">Preguntas frecuentes</h3>
+        <div class="faq">
+          <details><summary>¿Y si no tengo la caja ni la boleta?</summary><p>No hay problema. Se registra cualquier celular, aunque no tengas la caja ni el comprobante de compra.</p></details>
+          <details><summary>¿Cómo veo mi IMEI?</summary><p>Marca *#06# en tu celular. Verás un número de 15 dígitos por cada línea.</p></details>
+          <details><summary>¿Puedo registrar dos IMEI?</summary><p>Sí, puedes registrar 1 o 2 IMEI en la misma solicitud.</p></details>
+          <details><summary>¿Qué pasa si mi celular es robado o clonado?</summary><p>En esos casos no es posible desbloquearlo. Te lo decimos desde el inicio para que no pierdas tiempo.</p></details>
+          <details><summary>¿Tengo que ir a una tienda?</summary><p>Solo si estás en Huancayo, donde lo hacemos presencial. Desde otro lugar, todo se hace de forma virtual.</p></details>
+        </div>
+
+        <div class="cierre">
+          <div><h3>Que tu celular vuelva a tener señal hoy.</h3><p>Empieza tu registro ahora. Solo necesitas tu DNI y tu IMEI (marca *#06#).</p></div>
+          <button class="btn big rip" data-start>Empezar mi registro</button>
+        </div>
+      </div>
+
+      <div id="listaForm" class="hidden">
+        <h2 class="titulo">Registro en lista blanca</h2>
+        <div id="wizard" class="panel"></div>
+      </div>
     </section>
 
     <!-- CONTADO: elegir modo -->
@@ -75,7 +243,9 @@
         <label class="lbl">📍 Tu lugar de envío</label>
         <input id="lugarEnvio" type="text" placeholder="Ciudad, distrito y dirección">
       </div>
+      <div class="busca"><input id="busContado" class="buscar" type="search" placeholder="🔍 Buscar modelo (ej: A17, iPhone, Redmi)" autocomplete="off"><select id="ordContado" class="orden" aria-label="Ordenar"><option value="rec">Ordenar: recomendado</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select><span id="cntContado" class="cuenta"></span></div>
       <div id="chipsContado" class="chips"></div>
+      <div id="memContado" class="chips mem"></div>
       <div id="gridContado" class="grid"></div>
     </section>
 
@@ -87,21 +257,25 @@
         <button class="prov tilt rip p-entel" data-prov="entel">
           <span class="plogo">entel</span>
           <span class="psub">Compra en cuotas con Entel</span>
+          <span class="pinfo">📅 Pagos mensuales por 12 meses</span>
           <span class="go">Ver celulares →</span>
         </button>
         <button class="prov tilt rip p-payjoy" data-prov="payjoy">
           <span class="plogo">Payjoy</span>
           <span class="psub">Compra en cuotas con Payjoy</span>
+          <span class="pinfo">📅 Pagos semanales · elige 3, 6 o 9 meses</span>
           <span class="go">Ver celulares →</span>
         </button>
         <button class="prov tilt rip p-efectiva" data-prov="efectiva">
           <span class="plogo">Efectiva</span>
           <span class="psub">Compra en cuotas con Efectiva</span>
+          <span class="pinfo">📅 Pagos mensuales por 12 meses</span>
           <span class="go">Ver celulares →</span>
         </button>
         <button class="prov tilt rip p-alocredi" data-prov="alocredi">
           <span class="plogo">Alo Crédi</span>
           <span class="psub">Compra en cuotas con Alo Crédi</span>
+          <span class="pinfo">📅 Pagos catorcenales · elige 8, 12 o 16 cuotas</span>
           <span class="go">Ver celulares →</span>
         </button>
       </div>
@@ -109,21 +283,20 @@
 
     <!-- CUOTAS: catálogo -->
     <section id="cuotasCat" class="view">
+      <div id="provSwitch" class="chips"></div>
       <div id="provBanner" class="banner"></div>
+      <div class="busca"><input id="busCuotas" class="buscar" type="search" placeholder="🔍 Buscar modelo (ej: A17, iPhone, Redmi)" autocomplete="off"><select id="ordCuotas" class="orden" aria-label="Ordenar"><option value="rec">Ordenar: recomendado</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select><span id="cntCuotas" class="cuenta"></span></div>
       <div id="chipsCuotas" class="chips"></div>
+      <div id="memCuotas" class="chips mem"></div>
       <div id="gridCuotas" class="grid"></div>
     </section>
   </main>
 
-  <div class="carrusel" id="carrusel">
-        <div class="car-track" id="carTrack"></div>
-        <button class="car-btn prev" id="carPrev" aria-label="Anterior">‹</button>
-        <button class="car-btn next" id="carNext" aria-label="Siguiente">›</button>
-        <div class="car-dots" id="carDots"></div>
-      </div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="msheet" id="modalBody"></div></div>
 
   <a class="wafab" href="https://wa.me/51902715491" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
+  <script src="catalogo.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
