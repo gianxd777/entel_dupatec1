@@ -34,9 +34,10 @@ function plazoLabel(pv, n) {
 
 const plazo = {};   // plazo elegido por proveedor
 const TIENDAS = [
-  
+  ["Paseo La Breña 159", "Entre Real y Arequipa"],
   ["Calle Real 761", "Entre Ica y Loreto"],
-  
+  ["Jr. Ancash 650", "Entre Ancash y Calixto"],
+  ["Av. Ferrocarril 1407", "Esquina de Ferrocarril y Huánuco"]
 ];
 const MODOS = { contado: "Contado", payjoy: "Payjoy", alocredi: "Alo Crédi", efectiva: "Efectiva", entel: "Entel" };
 
@@ -51,6 +52,7 @@ function varDe(p) {
   if (sel[p.id] === undefined) { const i = p.v.findIndex(x => x[1] !== null); sel[p.id] = i < 0 ? 0 : i; }
   return p.v[sel[p.id]];
 }
+const vlabel = x => x[0] + (x[3] ? " · " + x[3] : "");   // memoria + SIM/color
 const soles = n => n === null ? `<span class="cons">Consultar precio</span>` : `S/ ${n}`;
 const solesTxt = n => n === null ? "por consultar" : `S/ ${n}`;
 
@@ -63,7 +65,7 @@ function imgFail(i) { i.outerHTML = ph(PRODUCTOS.find(x => x.id === i.dataset.id
 
 function specs(p, v) {
   const c = [];
-  if (p.v.length === 1 && v[0]) c.push(["💾", "Memoria", v[0]]);
+  if (p.v.length === 1 && v[0]) c.push(["💾", "Memoria", vlabel(v)]);
   if (p.ram) c.push(["🧠", "RAM", p.ram]);
   if (p.cam) c.push(["📷", "Cámara", p.cam]);
   if (p.bat) c.push(["🔋", "Batería", p.bat]);
@@ -71,7 +73,7 @@ function specs(p, v) {
 }
 function detalle(p, v) {
   const l = [`Modelo: ${p.n}`];
-  if (v[0]) l.push(`Almacenamiento: ${v[0]}`);
+  if (v[0]) l.push(`Almacenamiento: ${vlabel(v)}`);
   if (p.ram) l.push(`RAM: ${p.ram}`);
   if (p.cam) l.push(`Cámara: ${p.cam}`);
   if (p.bat) l.push(`Batería: ${p.bat}`);
@@ -82,7 +84,7 @@ function tarjeta(p, o, k) {
   const v = varDe(p);
   const pills = p.v.length > 1 ? `
       <div class="almac"><span class="al">💾 Elige la memoria</span>
-        <div class="vps">${p.v.map((x, j) => `<button class="vp ${j === sel[p.id] ? "on" : ""}" data-j="${j}">${x[0]}</button>`).join("")}</div>
+        <div class="vps">${p.v.map((x, j) => `<button class="vp ${j === sel[p.id] ? "on" : ""}" data-j="${j}">${vlabel(x)}</button>`).join("")}</div>
       </div>` : "";
   return `
   <article class="prod b-${p.m}" data-id="${p.id}" style="--d:${Math.min(k, 14) * 40}ms">
@@ -92,6 +94,7 @@ function tarjeta(p, o, k) {
       <div class="specs">${specs(p, v)}</div>
       ${pills}
       <p class="ok">✔ Liberado · Equipo nuevo con garantía</p>
+      ${p.av ? `<p class="aviso">⚠ ${p.av}</p>` : ""}
       ${o.plan ? `<p class="plan-lin">📅 ${o.plan()}</p>` : ""}
       <div class="precio">${o.precio(p, v)}</div>
       <button class="btn wa rip">${o.btn}</button>
@@ -103,7 +106,7 @@ function tarjeta(p, o, k) {
 function catalogo(o) {
   const G = $(o.grid), C = $(o.chips), B = $(o.buscar), N = $(o.cuenta), O = $(o.orden), M = $(o.mem);
   const marcas = ["TODOS", ...new Set(o.lista.map(p => p.m))];
-  const mems = [...new Set(o.lista.flatMap(p => p.v.map(x => x[0]).filter(Boolean)))].sort((a, b) => parseInt(a) - parseInt(b));
+  const mems = [...new Set(o.lista.flatMap(p => p.v.map(x => x[0]).filter(Boolean)))].sort((a, b) => parseInt(a) * (/TB/.test(a) ? 1024 : 1) - parseInt(b) * (/TB/.test(b) ? 1024 : 1));
   let f = "TODOS", q = "", fm = "TODAS";
   B.value = ""; O.value = "rec";
   const minP = p => { const n = p.v.map(v => o.num(p, v)).filter(x => x !== null); return n.length ? Math.min(...n) : null; };
@@ -150,7 +153,8 @@ function catalogo(o) {
 
 /* ================= FICHA DEL EQUIPO (ventana) ================= */
 const sinEfectiva = p => p.v.some(x => x[1] !== null) && !p.v.some(x => x[2] !== null);
-const modosDe = p => ["contado", "payjoy", "alocredi", ...(sinEfectiva(p) ? [] : ["efectiva"]), "entel"];
+const soloContado = p => p.co || p.m === "APPLE";   // los iPhone NO salen en cuotas
+const modosDe = p => soloContado(p) ? ["contado"] : ["contado", "payjoy", "alocredi", ...(sinEfectiva(p) ? [] : ["efectiva"]), "entel"];
 const numModo = (p, v, m) => m === "efectiva" ? v[2] : m === "entel" ? null : v[1];
 let dp = null, dm = "contado";
 const plazoDe = m => plazo[m] ?? CUOTAS[m].plazos[0];
@@ -159,7 +163,7 @@ function pintarDetalle() {
   const p = dp, v = varDe(p), modos = modosDe(p);
   if (!modos.includes(dm)) dm = "contado";
   const n = numModo(p, v, dm);
-  const tabla = [["Memoria interna", p.v.map(x => x[0]).filter(Boolean).join(" / ")], ["RAM", p.ram], ["Cámara principal", p.cam], ["Batería", p.bat]]
+  const tabla = [["Memoria interna", [...new Set(p.v.map(x => x[0]))].filter(Boolean).join(" / ")], ["RAM", p.ram], ["Cámara principal", p.cam], ["Batería", p.bat]]
     .filter(r => r[1]).map(r => `<div class="fila"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
   let plan = "";
   if (dm !== "contado") {
@@ -176,11 +180,12 @@ function pintarDetalle() {
     <h3>${p.n}</h3>
     <div class="specs">${specs(p, v)}</div>
     ${p.v.length > 1 ? `<div class="almac"><span class="al">💾 Memoria</span><div class="vps">${p.v.map((x, j) =>
-        `<button class="vp ${j === sel[p.id] ? "on" : ""}" data-j="${j}">${x[0]}</button>`).join("")}</div></div>` : ""}
-    <p class="al" style="margin-top:6px">Elige cómo pagar</p>
-    <div class="vps">${modos.map(m => `<button class="vp ${m === dm ? "on" : ""}" data-m="${m}">${MODOS[m]}</button>`).join("")}</div>
+        `<button class="vp ${j === sel[p.id] ? "on" : ""}" data-j="${j}">${vlabel(x)}</button>`).join("")}</div></div>` : ""}
+    ${modos.length === 1 ? `<p class="plan-lin" style="margin-top:6px">💵 Este equipo se vende solo al contado</p>` : `<p class="al" style="margin-top:6px">Elige cómo pagar</p>
+    <div class="vps">${modos.map(m => `<button class="vp ${m === dm ? "on" : ""}" data-m="${m}">${MODOS[m]}</button>`).join("")}</div>`}
     ${plan}
     <div class="mprecio"><small>${titulo}</small><b>${n === null ? "Se cotiza por WhatsApp" : "S/ " + n}</b><em>${pagoTxt}</em></div>
+    ${p.av ? `<p class="plan-lin" style="background:#fff3cd;color:#7a4b00">⚠ ${p.av}</p>` : ""}
     <ul class="garantia"><li>Equipo nuevo con garantía</li><li>Liberado para cualquier operador</li><li>Recógelo en tienda o recíbelo en todo el Perú</li></ul>
     ${tabla ? `<div class="ficha"><h4>Ficha técnica</h4>${tabla}</div>` : ""}
     <div class="ficha"><h4>Pruébalo en tienda · Huancayo</h4>${TIENDAS.map(t => `<div class="fila"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
@@ -514,7 +519,8 @@ function pintarCuotas() {
   pintarBanner(); pintarSwitch();
   const c = CUOTAS[prov];
   // Efectiva no maneja los equipos que tienen precio contado pero no precio Efectiva (tablet, básico, etc.)
-  const lista = prov === "efectiva" ? PRODUCTOS.filter(p => !sinEfectiva(p)) : PRODUCTOS;
+  const base = PRODUCTOS.filter(p => !soloContado(p));
+  const lista = prov === "efectiva" ? base.filter(p => !sinEfectiva(p)) : base;
   const precioDe = (p, v) => prov === "efectiva" ? v[2] : prov === "entel" ? null : v[1];
   catalogo({
     grid: "#gridCuotas", chips: "#chipsCuotas", buscar: "#busCuotas", cuenta: "#cntCuotas", orden: "#ordCuotas", mem: "#memCuotas", lista,

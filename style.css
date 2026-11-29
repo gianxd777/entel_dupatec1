@@ -430,3 +430,5 @@ input[type=text]:focus{outline:none;border-color:var(--cian);box-shadow:0 0 0 4p
 .lbMini small{color:#4a5280}
 .lbMini .pill{background:var(--naranja);border-color:var(--naranja);color:#0b1245}
 @media(max-width:600px){.lbV{min-height:0}.lbMini{flex:1 1 100%}}
+
+.aviso{font-size:.78rem;font-weight:800;color:#7a4b00;background:#fff3cd;border-radius:10px;padding:6px 9px}

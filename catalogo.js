@@ -1,8 +1,10 @@
 /* ============================================================
-   CATÁLOGO DE EQUIPOS · Dupatec  (fuente: catálogo noviembre)
-   Cada equipo se escribe UNA sola vez. Variantes = almacenamiento.
-   v: [almacenamiento, precio contado, precio Efectiva]  (null = por consultar)
-   La foto es img/<id>.webp  (si no existe se muestra un recuadro)
+   CATÁLOGO DE EQUIPOS · Dupatec  (catálogo noviembre + lista GAMA ALTA 25/11)
+   Cada equipo se escribe UNA sola vez. Variantes = memoria (y SIM/color).
+   v: [memoria, precio contado, precio Efectiva, nota]   (null = por consultar)
+   co:true  -> SOLO AL CONTADO (no sale en cuotas)
+   av:'...' -> aviso que se muestra en la tarjeta
+   La foto es img/<id>.webp (foto:false = sin foto, se muestra recuadro)
    ============================================================ */
 const PRODUCTOS = [
   { id:"honor-x6b", n:"HONOR X6B", m:"HONOR", ram:"4 GB", cam:"50 MP", bat:"", foto:true, v:[["128 GB",828,820]] },
@@ -30,23 +32,26 @@ const PRODUCTOS = [
   { id:"samsung-a56", n:"SAMSUNG A56", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",1639,1700]] },
   { id:"samsung-a37", n:"SAMSUNG A37", m:"SAMSUNG", ram:"6 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",1700,1750]] },
   { id:"samsung-a57", n:"SAMSUNG A57", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",1900,1900]] },
-  { id:"samsung-s26-fe", n:"SAMSUNG S26 FE", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["128 GB",null,null],["256 GB",null,null]] },
-  { id:"samsung-s25-ultra", n:"SAMSUNG S25 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, v:[["256 GB",null,null],["512 GB",null,null]] },
-  { id:"samsung-s25-fe", n:"SAMSUNG S25 FE", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null],["512 GB",null,null]] },
-  { id:"samsung-s26-ultra", n:"SAMSUNG S26 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, v:[["256 GB",null,null],["512 GB",null,null]] },
-  { id:"samsung-s23-ultra", n:"SAMSUNG S23 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, v:[["512 GB",null,null]] },
+  { id:"samsung-s26-fe", n:"SAMSUNG S26 FE", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["128 GB",3200,null]] },
+  { id:"samsung-s25-ultra", n:"SAMSUNG S25 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, co:true, v:[["256 GB",3469,null],["512 GB",3749,null,"negro"],["1 TB",4169,null]] },
+  { id:"samsung-s25-plus", n:"SAMSUNG S25 PLUS", m:"SAMSUNG", ram:"12 GB", cam:"50 MP", bat:"", foto:false, co:true, v:[["256 GB",3349,null]] },
+  { id:"samsung-s25-fe", n:"SAMSUNG S25 FE", m:"SAMSUNG", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["256 GB",2599,null],["512 GB",2679,null]] },
+  { id:"samsung-s26-ultra", n:"SAMSUNG S26 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, co:true, v:[["256 GB",3969,null],["512 GB",4479,null]] },
+  { id:"samsung-s23-ultra", n:"SAMSUNG S23 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, co:true, v:[["256 GB",3120,null]] },
   { id:"samsung-s24-ultra", n:"SAMSUNG S24 ULTRA", m:"SAMSUNG", ram:"12 GB", cam:"200 MP", bat:"", foto:true, v:[["256 GB",null,null],["512 GB",null,null]] },
-  { id:"iphone-13", n:"IPHONE 13", m:"APPLE", ram:"4 GB", cam:"12 MP", bat:"", foto:true, v:[["128 GB",null,null]] },
-  { id:"iphone-14", n:"IPHONE 14", m:"APPLE", ram:"6 GB", cam:"12 MP", bat:"", foto:true, v:[["128 GB",null,null]] },
-  { id:"iphone-15", n:"IPHONE 15", m:"APPLE", ram:"6 GB", cam:"48 MP", bat:"", foto:true, v:[["128 GB",null,null]] },
-  { id:"iphone-16", n:"IPHONE 16", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["128 GB",null,null],["256 GB",null,null]] },
-  { id:"iphone-16-pro", n:"IPHONE 16 PRO", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["128 GB",null,null]] },
-  { id:"iphone-16-pro-max", n:"IPHONE 16 PRO MAX", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null]] },
-  { id:"iphone-17", n:"IPHONE 17", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null]] },
-  { id:"iphone-17-pro", n:"IPHONE 17 PRO", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null]] },
-  { id:"iphone-17-pro-max", n:"IPHONE 17 PRO MAX", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null],["512 GB",null,null]] },
-  { id:"iphone-18-pro", n:"IPHONE 18 PRO", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null]] },
-  { id:"iphone-18-pro-max", n:"IPHONE 18 PRO MAX", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, v:[["256 GB",null,null]] },
+  { id:"iphone-13", n:"IPHONE 13", m:"APPLE", ram:"4 GB", cam:"12 MP", bat:"", foto:true, co:true, v:[["128 GB",2589,null]] },
+  { id:"iphone-14", n:"IPHONE 14", m:"APPLE", ram:"6 GB", cam:"12 MP", bat:"", foto:true, co:true, v:[["128 GB",null,null]] },
+  { id:"iphone-14-plus", n:"IPHONE 14 PLUS", m:"APPLE", ram:"6 GB", cam:"12 MP", bat:"", foto:false, co:true, v:[["256 GB",2779,null]] },
+  { id:"iphone-15", n:"IPHONE 15", m:"APPLE", ram:"6 GB", cam:"48 MP", bat:"", foto:true, co:true, v:[["128 GB",3099,null,"Físico · negro"]] },
+  { id:"iphone-15-pro-max", n:"IPHONE 15 PRO MAX", m:"APPLE", ram:"8 GB", cam:"48 MP", bat:"", foto:false, co:true, v:[["256 GB",3899,null,"e-SIM"]] },
+  { id:"iphone-16", n:"IPHONE 16", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["128 GB",3279,null,"Físico"]] },
+  { id:"iphone-16-pro", n:"IPHONE 16 PRO", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["128 GB",null,null]] },
+  { id:"iphone-16-pro-max", n:"IPHONE 16 PRO MAX", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["256 GB",4749,null,"Físico"]] },
+  { id:"iphone-17", n:"IPHONE 17", m:"APPLE", ram:"8 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["256 GB",3859,null,"e-SIM · lavanda"],["256 GB",4049,null,"Físico"]] },
+  { id:"iphone-17-pro", n:"IPHONE 17 PRO", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["256 GB",4699,null,"e-SIM"],["256 GB",4949,null,"Físico"]] },
+  { id:"iphone-17-pro-max", n:"IPHONE 17 PRO MAX", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, co:true, v:[["256 GB",5400,null,"e-SIM · azul"],["256 GB",5649,null,"Físico"],["512 GB",5829,null,"e-SIM"],["512 GB",6149,null,"Físico"]] },
+  { id:"iphone-18-pro", n:"IPHONE 18 PRO", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, co:true, av:"Color Borgoña: consulta el precio por WhatsApp", v:[["256 GB",5199,null,"e-SIM"]] },
+  { id:"iphone-18-pro-max", n:"IPHONE 18 PRO MAX", m:"APPLE", ram:"12 GB", cam:"50 MP", bat:"", foto:true, co:true, av:"Color Borgoña: consulta el precio por WhatsApp", v:[["256 GB",6199,null,"e-SIM"]] },
   { id:"redmi-a3x", n:"REDMI A3X", m:"REDMI", ram:"4 GB", cam:"10 MP", bat:"", foto:true, v:[["64 GB",null,null],["128 GB",null,null]] },
   { id:"redmi-17", n:"REDMI 17", m:"REDMI", ram:"4 GB", cam:"50 MP", bat:"7500 mAh", foto:true, v:[["128 GB",null,null]] },
   { id:"redmi-note-17", n:"REDMI NOTE 17", m:"REDMI", ram:"8 GB", cam:"50 MP", bat:"7700 mAh", foto:true, v:[["128 GB",999,1100],["256 GB",null,null]] },
