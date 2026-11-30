@@ -34,10 +34,7 @@ function plazoLabel(pv, n) {
 
 const plazo = {};   // plazo elegido por proveedor
 const TIENDAS = [
-  ["Paseo La Breña 159", "Entre Real y Arequipa"],
-  ["Calle Real 761", "Entre Ica y Loreto"],
-  ["Jr. Ancash 650", "Entre Ancash y Calixto"],
-  ["Av. Ferrocarril 1407", "Esquina de Ferrocarril y Huánuco"]
+  ["Paseo La Breña 159", "Entre Real y Arequipa"]
 ];
 const MODOS = { contado: "Contado", payjoy: "Payjoy", alocredi: "Alo Crédi", efectiva: "Efectiva", entel: "Entel" };
 
@@ -153,8 +150,8 @@ function catalogo(o) {
 
 /* ================= FICHA DEL EQUIPO (ventana) ================= */
 const sinEfectiva = p => p.v.some(x => x[1] !== null) && !p.v.some(x => x[2] !== null);
-const soloContado = p => p.co || p.m === "APPLE";   // los iPhone NO salen en cuotas
-const modosDe = p => soloContado(p) ? ["contado"] : ["contado", "payjoy", "alocredi", ...(sinEfectiva(p) ? [] : ["efectiva"]), "entel"];
+const soloEfectiva = p => p.co || p.m === "APPLE";   // iPhone y gama alta: en cuotas SOLO con Efectiva
+const modosDe = p => soloEfectiva(p) ? ["contado", "efectiva"] : ["contado", "payjoy", "alocredi", ...(sinEfectiva(p) ? [] : ["efectiva"]), "entel"];
 const numModo = (p, v, m) => m === "efectiva" ? v[2] : m === "entel" ? null : v[1];
 let dp = null, dm = "contado";
 const plazoDe = m => plazo[m] ?? CUOTAS[m].plazos[0];
@@ -181,14 +178,14 @@ function pintarDetalle() {
     <div class="specs">${specs(p, v)}</div>
     ${p.v.length > 1 ? `<div class="almac"><span class="al">💾 Memoria</span><div class="vps">${p.v.map((x, j) =>
         `<button class="vp ${j === sel[p.id] ? "on" : ""}" data-j="${j}">${vlabel(x)}</button>`).join("")}</div></div>` : ""}
-    ${modos.length === 1 ? `<p class="plan-lin" style="margin-top:6px">💵 Este equipo se vende solo al contado</p>` : `<p class="al" style="margin-top:6px">Elige cómo pagar</p>
-    <div class="vps">${modos.map(m => `<button class="vp ${m === dm ? "on" : ""}" data-m="${m}">${MODOS[m]}</button>`).join("")}</div>`}
+    ${soloEfectiva(p) ? `<p class="plan-lin" style="margin-top:6px">💳 En cuotas solo con Efectiva · o al contado</p>` : ""}<p class="al" style="margin-top:6px">Elige cómo pagar</p>
+    <div class="vps">${modos.map(m => `<button class="vp ${m === dm ? "on" : ""}" data-m="${m}">${MODOS[m]}</button>`).join("")}</div>
     ${plan}
     <div class="mprecio"><small>${titulo}</small><b>${n === null ? "Se cotiza por WhatsApp" : "S/ " + n}</b><em>${pagoTxt}</em></div>
     ${p.av ? `<p class="plan-lin" style="background:#fff3cd;color:#7a4b00">⚠ ${p.av}</p>` : ""}
     <ul class="garantia"><li>Equipo nuevo con garantía</li><li>Liberado para cualquier operador</li><li>Recógelo en tienda o recíbelo en todo el Perú</li></ul>
     ${tabla ? `<div class="ficha"><h4>Ficha técnica</h4>${tabla}</div>` : ""}
-    <div class="ficha"><h4>Pruébalo en tienda · Huancayo</h4>${TIENDAS.map(t => `<div class="fila"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
+    <div class="ficha"><h4>Pruébalo en nuestra tienda · Huancayo</h4>${TIENDAS.map(t => `<div class="fila"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
     <div class="mfoot"><button class="btn wa big" id="mWA">Pedir por WhatsApp</button></div>`;
 }
 function abrirDetalle(p, modo) {
@@ -519,8 +516,9 @@ function pintarCuotas() {
   pintarBanner(); pintarSwitch();
   const c = CUOTAS[prov];
   // Efectiva no maneja los equipos que tienen precio contado pero no precio Efectiva (tablet, básico, etc.)
-  const base = PRODUCTOS.filter(p => !soloContado(p));
-  const lista = prov === "efectiva" ? base.filter(p => !sinEfectiva(p)) : base;
+  const lista = prov === "efectiva"
+    ? PRODUCTOS.filter(p => soloEfectiva(p) || !sinEfectiva(p))
+    : PRODUCTOS.filter(p => !soloEfectiva(p));
   const precioDe = (p, v) => prov === "efectiva" ? v[2] : prov === "entel" ? null : v[1];
   catalogo({
     grid: "#gridCuotas", chips: "#chipsCuotas", buscar: "#busCuotas", cuenta: "#cntCuotas", orden: "#ordCuotas", mem: "#memCuotas", lista,
