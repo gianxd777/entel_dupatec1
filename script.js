@@ -16,11 +16,11 @@ const CUOTAS = {
   entel:    { nombre: "Entel",     plazos: [12],      corto: "Pagos mensuales por 12 meses",
               nota: "Pagos mensuales por 12 meses. El precio de cuotas se cotiza por WhatsApp." },
   payjoy:   { nombre: "Payjoy",    plazos: [3, 6, 9], corto: "Pagos semanales · elige 3, 6 o 9 meses",
-              nota: "Pagos semanales. Tú eliges el plazo: 3, 6 o 9 meses. Precio referencial al contado liberado." },
+              nota: "Pagos semanales. Tú eliges el plazo: 3, 6 o 9 meses. El precio en cuotas se consulta por WhatsApp." },
   efectiva: { nombre: "Efectiva",  plazos: [12],      corto: "Pagos mensuales por 12 meses",
-              nota: "Pagos mensuales por 12 meses. Precio Efectiva." },
+              nota: "Pagos mensuales por 12 meses. El precio en cuotas se consulta por WhatsApp." },
   alocredi: { nombre: "Alo Crédi", plazos: [8, 12, 16], corto: "Pagos catorcenales · 8, 12 o 16 cuotas",
-              nota: "Pagos catorcenales (cada 14 días). Tú eliges: 8, 12 o 16 cuotas catorcenales. Precio referencial al contado liberado." }
+              nota: "Pagos catorcenales (cada 14 días). Tú eliges: 8, 12 o 16 cuotas catorcenales. El precio en cuotas se consulta por WhatsApp." }
 };
 // texto del plan según el plazo elegido
 function planTxt(pv, n) {
@@ -152,7 +152,7 @@ function catalogo(o) {
 const sinEfectiva = p => p.v.some(x => x[1] !== null) && !p.v.some(x => x[2] !== null);
 const soloEfectiva = p => p.co || p.m === "APPLE";   // iPhone y gama alta: en cuotas SOLO con Efectiva
 const modosDe = p => soloEfectiva(p) ? ["contado", "efectiva"] : ["contado", "payjoy", "alocredi", ...(sinEfectiva(p) ? [] : ["efectiva"]), "entel"];
-const numModo = (p, v, m) => m === "efectiva" ? v[2] : m === "entel" ? null : v[1];
+const numModo = (p, v, m) => m === "contado" ? v[1] : null;   // en cuotas el precio SIEMPRE se consulta
 let dp = null, dm = "contado";
 const plazoDe = m => plazo[m] ?? CUOTAS[m].plazos[0];
 
@@ -169,7 +169,7 @@ function pintarDetalle() {
       (c.plazos.length > 1 ? `<div class="mpz">${c.plazos.map(x => `<button class="pz ${x === plazoDe(dm) ? "on" : ""}" data-n="${x}">${plazoLabel(dm, x)}</button>`).join("")}</div>`
                            : `<span> · 12 meses</span>`) + `</div>`;
   }
-  const titulo = dm === "contado" ? "Precio al contado" : dm === "efectiva" ? "Precio Efectiva" : dm === "entel" ? "Precio en cuotas" : "Precio referencial al contado";
+  const titulo = dm === "contado" ? "Precio al contado" : "Precio en cuotas";
   const pagoTxt = dm === "contado" ? "Pago único · liberado" : planTxt(dm, plazoDe(dm));
   $("#modalBody").innerHTML = `
     <div class="mhead"><span class="mmarca">${p.m}</span><button class="mx" aria-label="Cerrar">✕</button></div>
@@ -181,7 +181,7 @@ function pintarDetalle() {
     ${soloEfectiva(p) ? `<p class="plan-lin" style="margin-top:6px">💳 En cuotas solo con Efectiva · o al contado</p>` : ""}<p class="al" style="margin-top:6px">Elige cómo pagar</p>
     <div class="vps">${modos.map(m => `<button class="vp ${m === dm ? "on" : ""}" data-m="${m}">${MODOS[m]}</button>`).join("")}</div>
     ${plan}
-    <div class="mprecio"><small>${titulo}</small><b>${n === null ? "Se cotiza por WhatsApp" : "S/ " + n}</b><em>${pagoTxt}</em></div>
+    <div class="mprecio"><small>${titulo}</small><b>${n === null ? "Consultar precio" : "S/ " + n}</b><em>${pagoTxt}</em></div>
     ${p.av ? `<p class="plan-lin" style="background:#fff3cd;color:#7a4b00">⚠ ${p.av}</p>` : ""}
     <ul class="garantia"><li>Equipo nuevo con garantía</li><li>Liberado para cualquier operador</li><li>Recógelo en tienda o recíbelo en todo el Perú</li></ul>
     ${tabla ? `<div class="ficha"><h4>Ficha técnica</h4>${tabla}</div>` : ""}
@@ -519,17 +519,16 @@ function pintarCuotas() {
   const lista = prov === "efectiva"
     ? PRODUCTOS.filter(p => soloEfectiva(p) || !sinEfectiva(p))
     : PRODUCTOS.filter(p => !soloEfectiva(p));
-  const precioDe = (p, v) => prov === "efectiva" ? v[2] : prov === "entel" ? null : v[1];
+  $("#ordCuotas").classList.add("hidden");   // en cuotas no hay precio visible: no se ordena
   catalogo({
     grid: "#gridCuotas", chips: "#chipsCuotas", buscar: "#busCuotas", cuenta: "#cntCuotas", orden: "#ordCuotas", mem: "#memCuotas", lista,
     modo: () => prov, num: (p, v) => numModo(p, v, prov),
     ribbon: `<span class="ribbon p-${prov}">${c.nombre}</span>`,
     plan: () => planTxt(prov, plazoActual()),
-    precio: (p, v) => prov === "entel" ? `<span class="cons">Consultar precio</span>` : soles(precioDe(p, v)),
+    precio: () => `<span class="cons">Consultar precio</span>`,
     btn: prov === "alocredi" ? "Cotizar" : "Comprar en cuotas",
     click: (p, v) => {
-      const pr = prov === "entel" ? "por cotizar"
-        : prov === "efectiva" ? `${solesTxt(v[2])} (precio Efectiva)` : `${solesTxt(v[1])} (contado liberado, referencial)`;
+      const pr = "por cotizar";
       irWA(`Hola, quiero ${prov === "alocredi" ? "cotizar" : "comprar en cuotas"} con ${c.nombre}:\n${detalle(p, v)}\nModalidad: ${planTxt(prov, plazoActual())}\nPrecio: ${pr}`);
     }
   });
