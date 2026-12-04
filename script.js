@@ -277,6 +277,7 @@ function atras() {
 }
 $("#btnAtras").onclick = atras;
 $("#logo").onclick = inicio;
+$$("[data-home]").forEach(b => b.onclick = inicio);
 $$("[data-go]").forEach(b => b.onclick = () => ir(b.dataset.go));
 
 /* ================= LISTA BLANCA ================= */
